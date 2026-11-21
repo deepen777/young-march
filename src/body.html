@@ -1,0 +1,208 @@
+<div class="screen active" id="screen-menu">
+  <div id="menu-flag"></div>
+  <span class="seal">赛道二 · AI 编程</span>
+  <h1 class="title">少年征途</h1>
+  <div class="subtitle">长 征 · 十 关 闯 关</div>
+  <p class="menu-desc">十个战场，六种岗位，一次把历史走成自己的路。</p>
+  <div class="row-gap" style="margin-top:26px;">
+    <button class="btn" id="btn-start">开始征途</button>
+    <button class="btn ghost" id="btn-continue-game" style="display:none;">继续上次</button>
+    <button class="btn ghost" id="btn-menu-help">玩法说明</button>
+  </div>
+  <div class="notice" id="three-notice">Three.js 加载失败：请联网后刷新页面。</div>
+</div>
+
+<div class="screen" id="screen-role">
+  <h2>选择你的岗位</h2>
+  <p class="role-tip">同一场战役，不同岗位看到的历史并不相同</p>
+  <div class="role-grid" id="role-grid"></div>
+  <div class="row-gap" style="margin-top:26px;">
+    <button class="btn ghost" id="btn-role-back">返回</button>
+    <button class="btn" id="btn-role-ok" disabled>确认出发</button>
+  </div>
+</div>
+
+<div class="screen" id="screen-map">
+  <h2>长征路线</h2>
+  <div class="map-wrap">
+    <svg id="map-svg" width="760" height="450" viewBox="0 0 760 460"></svg>
+    <div class="map-panel">
+      <div class="tag">当前关卡</div>
+      <h3 id="map-lv-name">—</h3>
+      <p id="map-lv-goal">—</p>
+      <div id="map-stars" class="map-stars">—</div>
+      <div class="map-btns">
+        <button class="btn" id="btn-continue">继续征途</button>
+        <button class="btn ghost" id="btn-map-story">历史讲解</button>
+        <button class="btn ghost" id="btn-map-codex">长征日记</button>
+      </div>
+    </div>
+  </div>
+  <div class="back-row"><button class="btn ghost small" id="btn-map-back">换个角色</button></div>
+</div>
+
+<div class="screen" id="screen-game">
+  <canvas id="c3d"></canvas>
+  <div id="vignette"></div>
+  <div id="hitflash"></div>
+  <div id="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+
+  <div class="hud" id="minimap-wrap">
+    <canvas id="minimap" width="148" height="148"></canvas>
+    <div id="hud-level">—</div>
+  </div>
+  <div id="hud-timer">⏱ 90 秒</div>
+  <div id="hud-hp" class="hud"></div>
+  <div id="phase-badge" class="hud">—</div>
+  <div class="hud" id="hud-actions">
+    <button class="act-btn" id="act-1"><span class="ico">E</span><span id="act-1-text">—</span></button>
+    <button class="act-btn" id="act-2" disabled><span class="ico">·</span><span id="act-2-text">—</span></button>
+    <button class="act-btn clue" id="act-clue"><span class="ico">?</span><span id="act-clue-text">线索 0/3</span></button>
+    <button class="round-btn" id="btn-diary">查看<br>日记</button>
+    <button class="round-btn" id="btn-music">♪<br>音乐</button>
+  </div>
+  <div class="hud" id="hud-banner"><span class="bang">!</span><span id="banner-text">—</span><span class="sub" id="banner-sub"></span></div>
+  <div class="hud" id="hud-ctrl"><b>WASD</b> 行走　<b>鼠标拖动</b> 转向　<b>E</b> 互动　<b>空格</b> 小游戏　<b>Esc</b> 暂停</div>
+</div>
+
+<!-- 史实讲解卡 -->
+<div class="overlay" id="ov-story"><div class="paper-card story-card">
+  <div class="tag" id="story-time">—</div>
+  <h3 id="story-title">—</h3>
+  <div class="comic-frame" id="story-comic" style="display:none;"><img id="story-comic-img" alt="本关历史漫画"></div>
+  <p id="story-text">—</p>
+  <ul class="story-points" id="story-points"></ul>
+  <div class="row-gap" style="justify-content:flex-end;margin-top:8px;">
+    <button class="btn small" id="btn-story-ok">开始行动</button>
+  </div>
+</div></div>
+
+<!-- 历史科普弹窗 -->
+<div class="overlay" id="ov-popup"><div class="paper-card">
+  <h3 id="popup-title">—</h3><div class="tag" id="popup-tag">· 历史科普 ·</div>
+  <p id="popup-text">—</p>
+  <div class="row-gap" style="justify-content:flex-end;"><button class="btn small" id="btn-popup-ok">继续征途</button></div>
+</div></div>
+
+<!-- 对话选择 -->
+<div class="overlay" id="ov-choice"><div class="paper-card">
+  <h3>你决定……</h3>
+  <button class="btn ghost choice-btn" id="choice-a"></button>
+  <button class="btn ghost choice-btn" id="choice-b"></button>
+</div></div>
+
+<!-- 台词 -->
+<div class="overlay" id="ov-line"><div class="paper-card">
+  <h3 id="line-name" style="font-size:20px;color:var(--red-d);">—</h3>
+  <p id="line-text" style="margin-top:10px;">—</p>
+  <div class="row-gap" style="justify-content:flex-end;"><button class="btn small" id="btn-line-ok">好的</button></div>
+</div></div>
+
+<!-- 解密口令 -->
+<div class="overlay" id="ov-puzzle"><div class="paper-card" style="width:620px;">
+  <h3 id="puzzle-title">破解口令</h3>
+  <div class="tag">按线索碑 1 → 2 → 3 的顺序，对应拨出三位数字</div>
+  <div class="dial-labels" id="dial-labels"></div>
+  <div class="dial-row" id="dial-row">
+    <div class="dial"><button class="dial-up" data-i="0">▲</button><div class="dial-val" id="dial-0">0</div><button class="dial-down" data-i="0">▼</button></div>
+    <div class="dial"><button class="dial-up" data-i="1">▲</button><div class="dial-val" id="dial-1">0</div><button class="dial-down" data-i="1">▼</button></div>
+    <div class="dial"><button class="dial-up" data-i="2">▲</button><div class="dial-val" id="dial-2">0</div><button class="dial-down" data-i="2">▼</button></div>
+  </div>
+  <div class="clue-list" id="puzzle-clues"></div>
+  <div class="puzzle-hint" id="puzzle-hint"></div>
+  <div class="row-gap" style="justify-content:flex-end;margin-top:14px;">
+    <button class="btn ghost small" id="btn-puzzle-cancel">再想想</button>
+    <button class="btn small" id="btn-puzzle-ok">报出口令</button>
+  </div>
+</div></div>
+
+<!-- 历史影片 -->
+<div id="cine-bars">
+  <div class="cine-bar top"></div>
+  <div class="cine-bar bottom"></div>
+</div>
+<div id="cine-ui">
+  <div id="cine-tag">· 历史影片 ·</div>
+  <div id="cine-sub">—</div>
+  <button class="btn ghost small" id="btn-cine-skip">跳过 ▶▶</button>
+  <div id="cine-comic" style="display:none;"><img id="cine-comic-img" alt="连环画分镜"><span class="cine-comic-tag">连环画</span></div>
+</div>
+
+<!-- 结尾历史课堂 -->
+<div class="overlay" id="ov-epi"><div class="paper-card epi-card">
+  <div class="tag">· 结尾历史课堂 ·<span id="epi-voice">🔊 声音讲解中（可点击跳过按钮关闭）</span></div>
+  <h3 id="epi-title">—</h3>
+  <div class="comic-frame" id="epi-comic" style="display:none;"><img id="epi-comic-img" alt="历史课堂漫画"></div>
+  <div class="epi-result" id="epi-result"><span class="epi-tag">战役结果</span><p id="epi-result-text">—</p></div>
+  <div id="epi-list"></div>
+  <div class="row-gap" style="justify-content:flex-end;margin-top:10px;">
+    <button class="btn ghost small" id="btn-epi-replay">再听一遍</button>
+    <button class="btn small" id="btn-epi-ok">查看战报</button>
+  </div>
+</div></div>
+
+<!-- 结算 -->
+<div class="overlay" id="ov-result"><div class="paper-card" style="text-align:center;">
+  <h3 id="result-title">关卡完成</h3>
+  <div id="result-stars">★★★</div>
+  <div id="result-comment">—</div>
+  <div id="result-extra"></div>
+  <div class="row-gap" style="justify-content:center;margin-top:22px;">
+    <button class="btn ghost" id="btn-result-map">返回地图</button>
+    <button class="btn" id="btn-result-next">下一关</button>
+  </div>
+</div></div>
+
+<!-- 图鉴 -->
+<div class="overlay" id="ov-codex"><div class="paper-card">
+  <h3>长征日记 · 图鉴</h3>
+  <div class="tag" id="codex-count"></div>
+  <div id="codex-list"></div>
+  <div class="row-gap" style="justify-content:flex-end;"><button class="btn small" id="btn-codex-ok">合上日记</button></div>
+</div></div>
+
+<!-- 小游戏：时机条 -->
+<div class="overlay" id="ov-mini"><div class="paper-card" style="width:470px;text-align:center;">
+  <h3 id="mini-title">投沙包</h3>
+  <p id="mini-desc" style="font-size:14px;color:var(--ink2,#6B5738);">看准时机按空格（或点按钮），让指针停在红心！</p>
+  <div id="mini-bar"><div id="mini-zone"></div><div id="mini-pin"></div></div>
+  <div id="mini-score">第 1 / 3 轮</div>
+  <div class="row-gap" style="justify-content:center;margin-top:14px;">
+    <button class="btn small" id="btn-mini-go">动手！</button>
+    <button class="btn ghost small" id="btn-mini-quit">不玩了</button>
+  </div>
+</div></div>
+
+<!-- 暂停 -->
+<div class="overlay" id="ov-pause"><div class="paper-card" style="text-align:center;width:400px;">
+  <h3>休整片刻</h3>
+  <p style="font-size:14.5px;color:var(--ink2);">当前阶段：<span id="pause-phase">—</span></p>
+  <div class="row-gap" style="flex-direction:column;gap:12px;margin-top:18px;">
+    <button class="btn" id="btn-resume">继续征途</button>
+    <button class="btn ghost" id="btn-pause-story">重看本关史实</button>
+    <button class="btn ghost" id="btn-quit">返回地图</button>
+  </div>
+</div></div>
+
+<!-- 玩法说明 -->
+<div class="overlay" id="ov-help"><div class="paper-card">
+  <h3>怎么玩</h3>
+  <div class="tag">三分钟上手</div>
+  <ul class="story-points">
+    <li><b>行走</b>：WASD 或方向键；按住鼠标拖动转视角。</li>
+    <li><b>互动</b>：走到金圈处按 E（或点右侧任务条），与战友、线索碑、渡口对话。</li>
+    <li><b>潜行突围</b>：遇到敌人封锁时没有枪——靠草垛石堆隐蔽，绕开敌人地上的黄色视野锥；变红就是被发现了（生命 -1，退回隐蔽点）。所有角色都要走这一段。</li>
+    <li><b>岗位任务</b>：行军结束后每名角色会接到岗位专属任务——通讯员避巡逻送信、卫生员包扎伤员、司号员吹号鼓劲、炊事员采食材煮饭、侦察兵登高侦察、文书员记录见闻。</li>
+    <li><b>解密</b>：部分关卡有三块线索碑，碑上标了「第几位」，按 1→2→3 顺序拨出口令。</li>
+    <li><b>出发之前</b>：营村里除了收拾行装，绿色光圈是可以做的小事——编草鞋（拼手感的小游戏）、帮老乡挑水、给家里写封信。</li>
+    <li><b>赶路途中</b>：路上会遇到战友的小事——歇脚灌水、躲敌机、分干粮……停下来按 E 说句话，有的能回血，有的还能和战友玩一局比准头的小游戏。</li>
+    <li><b>音乐</b>：营村悠远、行军绵长、潜行有心跳声——全部五声音阶的柔和旋律，右上角 ♪ 按钮可以随时开关。</li>
+    <li><b>历史</b>：每关开场有带旁白的历史影片（可跳过）；结尾历史课堂讲这一仗的结果和路上穿插的重要史迹；地图页可随时重看史实卡。</li>
+  </ul>
+  <div class="row-gap" style="justify-content:flex-end;"><button class="btn small" id="btn-help-ok">明白了</button></div>
+</div></div>
+
+<div id="toast"></div>
+<div id="hud-goal-flash"></div>
+<div id="fade"></div>
+<div id="scene-card"></div>
