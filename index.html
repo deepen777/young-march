@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>少年征途 · 长征十关</title>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" onerror="window.__three_failed=true"></script>
 <style>
@@ -42,7 +42,6 @@ h1.title{font-size:64px;letter-spacing:10px;color:var(--red);text-shadow:0 2px 0
 .role-card .rname{margin-top:10px;font-size:19px;font-weight:700;color:var(--red-d);}
 .role-card .ritem{font-size:13px;color:var(--gold);margin-top:2px;}
 .role-card .rdesc{font-size:12.5px;color:var(--ink2);margin-top:7px;line-height:1.55;min-height:38px;}
-.role-card .rmod{font-size:12px;font-weight:700;color:#2E8B62;margin-top:4px;}
 .row-gap{margin-top:26px;display:flex;gap:16px;align-items:center;}
 /* ---- 地图 ---- */
 .map-wrap{display:flex;gap:22px;align-items:stretch;margin-top:18px;}
@@ -94,11 +93,6 @@ h1.title{font-size:64px;letter-spacing:10px;color:var(--red);text-shadow:0 2px 0
 .paper-card .choice-btn{display:block;width:100%;margin-top:14px;}
 /* ---- 图鉴 ---- */
 #codex-list{margin-top:14px;}
-.codex-bar{height:10px;background:#E8DCBE;border:1px solid var(--line);border-radius:5px;overflow:hidden;margin-top:8px;}
-.codex-bar div{height:100%;background:linear-gradient(90deg,#D8A62A,#F0C75E);transition:width .3s;}
-.codex-goal{font-size:12.5px;color:var(--gold);margin-top:5px;}
-.badge-tag{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:9px;font-size:12px;font-weight:700;color:#fff;background:#2E8B62;}
-.badge-tag.gold{background:linear-gradient(135deg,#B8860B,#F0C75E);color:#5A3A00;}
 .codex-item{border-bottom:1px dashed var(--line);padding:12px 2px;}
 .codex-item h4{color:var(--red-d);font-size:17px;}
 .codex-item p{font-size:14.5px;color:var(--ink2);line-height:1.8;margin-top:4px;}
@@ -175,13 +169,6 @@ h1.title{font-size:64px;letter-spacing:10px;color:var(--red);text-shadow:0 2px 0
 .dial-val{width:74px;height:64px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;
   color:var(--red-d);background:linear-gradient(160deg,#FBF5E4,#E9DBBE);border:2px solid #B9A87E;border-radius:8px;
   box-shadow:inset 0 3px 8px rgba(120,90,40,.2);}
-.dial-val.ok{color:#2E8B62;border-color:#2E8B62;background:linear-gradient(160deg,#F0F7EC,#DDEEDD);}
-.dial-val.bad{color:#B03A2E;border-color:#B03A2E;animation:dialBad .38s;}
-@keyframes dialBad{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
-.quiz-fb{font-size:14px;line-height:1.7;margin-top:12px;min-height:20px;color:var(--ink2);}
-.quiz-fb.good{color:#2E8B62;}
-.quiz-fb.fix{color:#8E2C22;}
-.choice-btn:disabled{opacity:.55;cursor:default;}
 .clue-list{max-height:168px;overflow:auto;border-top:1px dashed var(--line);padding-top:10px;margin-top:8px;}
 .clue-item{font-size:14px;color:var(--ink2);line-height:1.8;margin-bottom:6px;}
 .clue-item b{color:var(--red-d);}
@@ -286,6 +273,125 @@ h1.title{font-size:64px;letter-spacing:10px;color:var(--red);text-shadow:0 2px 0
 }
 #mini-score{margin-top:10px;font-size:15px;color:var(--red-d,#8E2C22);font-weight:bold;letter-spacing:1px;}
 
+/* ================= 移动端 / 触屏适配 ================= */
+#touch-ui{display:none;}
+#hud-ctrl-touch{display:none;bottom:22px;left:16px;font-size:11.5px;color:#EFE6D0;
+  background:rgba(62,74,46,.82);padding:6px 10px;border-radius:7px;line-height:1.7;letter-spacing:.5px;}
+#hud-ctrl-touch b{color:#F0D896;}
+
+@media (pointer:coarse),(max-width:820px){
+  html,body{touch-action:manipulation;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}
+  #c3d{touch-action:none;}
+  .paper-card,.role-grid,.clue-list,#codex-list{touch-action:pan-y;}
+
+  /* ---- 标题 / 选人 / 地图：窄屏重排 ---- */
+  h1.title{font-size:clamp(38px,10vw,64px);letter-spacing:6px;}
+  .subtitle{font-size:15px;letter-spacing:4px;}
+  .menu-desc{font-size:13px;letter-spacing:1px;text-align:center;padding:0 16px;}
+  #screen-menu .row-gap,#screen-role .row-gap{flex-wrap:wrap;justify-content:center;gap:10px;}
+  .btn{font-size:17px;padding:10px 22px;letter-spacing:2px;}
+  .btn.ghost{font-size:14px;padding:8px 16px;}
+  .btn.small{font-size:13px;padding:6px 12px;}
+  #screen-role h2,#screen-map h2{font-size:25px;letter-spacing:3px;}
+  .role-tip{font-size:13px;margin:6px 0 14px;text-align:center;padding:0 12px;}
+  .role-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:96vw;max-height:64vh;overflow-y:auto;padding:6px 2px;}
+  .role-card{padding:8px 6px 10px;}
+  .role-card img{height:94px;}
+  .role-card .rname{font-size:15px;margin-top:6px;}
+  .role-card .ritem{font-size:11px;}
+  .role-card .rdesc{font-size:10.5px;line-height:1.45;min-height:42px;}
+  .map-wrap{flex-direction:column;align-items:center;gap:10px;width:100%;margin-top:10px;}
+  #map-svg{width:100%;height:auto;max-width:760px;}
+  .map-panel{width:100%;padding:12px;}
+  .map-panel h3{font-size:18px;}
+  .map-panel #map-lv-goal{font-size:12.5px;line-height:1.6;}
+  .map-btns{flex-direction:row;flex-wrap:wrap;gap:8px;}
+  .map-btns .btn{flex:1 1 42%;padding:8px 4px;font-size:13px;}
+  .back-row{position:static;margin-top:10px;}
+
+  /* ---- 游戏 HUD：让出左下摇杆区 / 右下互动区 ---- */
+  #minimap-wrap{top:8px;left:8px;gap:4px;}
+  #minimap{width:88px;height:88px;border-width:3px;}
+  #hud-level{font-size:11px;padding:3px 8px;letter-spacing:1px;}
+  #hud-hp{top:8px;left:104px;padding:4px 8px;gap:3px;}
+  #hud-hp .heart{font-size:15px;}
+  #hud-hp .hp-label{font-size:10.5px;}
+  #phase-badge{top:44px;left:104px;font-size:11px;padding:4px 9px;letter-spacing:1px;}
+  #hud-timer{top:78px;left:104px;font-size:12px;padding:3px 9px;}
+  #hud-actions{right:8px;bottom:296px;gap:7px;}
+  .act-btn{min-width:0;padding:7px 10px;font-size:12.5px;letter-spacing:.5px;gap:5px;}
+  .act-btn .ico{font-size:11px;padding:1px 4px;}
+  .act-btn.clue{font-size:11.5px;}
+  .round-btn{width:50px;height:50px;border-width:2px;font-size:11px;letter-spacing:0;}
+  #hud-banner{bottom:6px;max-width:calc(100% - 24px);padding:7px 12px;font-size:12px;letter-spacing:.5px;
+    white-space:normal;text-align:center;gap:7px;}
+  #hud-banner .bang{width:20px;height:20px;font-size:12px;}
+  #hud-banner .sub{font-size:11px;}
+  #hud-ctrl{display:none;}
+  #hud-ctrl-touch{display:block;top:152px;left:8px;bottom:auto;max-width:64vw;font-size:10px;padding:4px 8px;}
+
+  /* ---- 虚拟摇杆 + 互动 / 暂停 ---- */
+  #touch-ui{display:block;position:absolute;inset:0;z-index:13;pointer-events:none;}
+  #joy-base{position:absolute;left:18px;bottom:96px;width:124px;height:124px;border-radius:50%;
+    background:radial-gradient(circle at 38% 32%,rgba(248,241,223,.72),rgba(223,205,164,.42));
+    border:2px solid rgba(138,123,92,.85);box-shadow:0 4px 16px rgba(0,0,0,.35),inset 0 0 14px rgba(120,90,40,.18);
+    pointer-events:auto;touch-action:none;}
+  #joy-ring{position:absolute;inset:18px;border:1.5px dashed rgba(142,44,34,.45);border-radius:50%;}
+  #joy-knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#F8F1DF,#D9C69B);border:2.5px solid #8E2C22;
+    box-shadow:0 3px 10px rgba(60,40,10,.45);transform:translate(0,0);}
+  .joy-label{position:absolute;left:0;right:0;bottom:-17px;text-align:center;font-size:11px;color:#F7F0DF;
+    text-shadow:0 1px 4px #000;letter-spacing:2px;}
+  #touch-right{position:absolute;right:14px;bottom:100px;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:auto;}
+  .tbtn{font-family:inherit;cursor:pointer;color:#FFF3D9;border:2px solid #8E2C22;
+    background:radial-gradient(circle at 35% 28%,#C9503F,#8E2C22);font-weight:900;
+    box-shadow:0 4px 14px rgba(60,20,10,.5);touch-action:none;}
+  .tbtn.main{width:82px;height:82px;border-radius:50%;font-size:17px;letter-spacing:2px;}
+  .tbtn.small{width:46px;height:46px;border-radius:50%;font-size:17px;
+    background:radial-gradient(circle at 35% 28%,#F8F1DF,#DFCDA4);color:#8E2C22;}
+  .tbtn:active{transform:scale(.94);}
+
+  /* ---- 弹窗：窄屏可读 ---- */
+  .paper-card{padding:20px 18px;max-height:86vh;width:100%;}
+  .paper-card h3{font-size:21px;letter-spacing:2px;}
+  .paper-card p{font-size:14px;line-height:1.85;}
+  .story-points li{font-size:12.5px;line-height:1.75;}
+  .story-card #story-title{font-size:22px;}
+  #ov-puzzle .paper-card{width:100%!important;}
+  .dial-row,.dial-labels{gap:10px;}
+  .dial-up,.dial-down{width:52px;height:30px;}
+  .dial-val,.dial-labels span{width:52px;}
+  .dial-val{height:52px;font-size:27px;}
+  .dial-labels span{font-size:10.5px;}
+  .epi-item{gap:8px;}
+  .epi-item .epi-tag{font-size:10.5px;padding:2px 6px;}
+  .epi-item p{font-size:12.5px;line-height:1.75;}
+  #epi-voice{display:block;margin:4px 0 0;font-size:10px;}
+  #cine-sub{font-size:15px;max-width:92vw;line-height:1.65;}
+  #cine-comic{width:42vw;bottom:112px;}
+  #btn-cine-skip{right:10px;top:11vh;font-size:12px;padding:5px 10px;}
+  #hud-goal-flash{top:96px;font-size:12px;padding:8px 12px;letter-spacing:1px;max-width:90vw;text-align:center;}
+  #toast{font-size:13px;padding:8px 14px;letter-spacing:1px;max-width:86vw;text-align:center;}
+  #scene-card .big{font-size:24px;letter-spacing:6px;}
+}
+
+/* 横屏矮屏：压缩 HUD，避免遮挡 */
+@media (pointer:coarse) and (max-height:480px){
+  #minimap{width:66px;height:66px;}
+  #hud-level{font-size:9.5px;}
+  #hud-hp{top:6px;left:84px;}
+  #phase-badge{top:36px;left:84px;}
+  #hud-timer{top:64px;left:84px;}
+  #joy-base{width:96px;height:96px;bottom:52px;}
+  #joy-knob{width:42px;height:42px;margin:-21px 0 0 -21px;}
+  #touch-right{bottom:56px;}
+  .tbtn.main{width:64px;height:64px;font-size:14px;}
+  .tbtn.small{width:38px;height:38px;font-size:14px;}
+  #hud-actions{bottom:180px;}
+  #hud-ctrl-touch{display:none;}
+  .paper-card{max-height:92vh;padding:14px 16px;}
+}
+
 </style>
 </head>
 <body>
@@ -354,6 +460,15 @@ h1.title{font-size:64px;letter-spacing:10px;color:var(--red);text-shadow:0 2px 0
   </div>
   <div class="hud" id="hud-banner"><span class="bang">!</span><span id="banner-text">—</span><span class="sub" id="banner-sub"></span></div>
   <div class="hud" id="hud-ctrl"><b>WASD</b> 行走　<b>鼠标拖动</b> 转向　<b>E</b> 互动　<b>空格</b> 小游戏　<b>Esc</b> 暂停</div>
+  <div class="hud" id="hud-ctrl-touch"><b>左下摇杆</b> 行走　<b>右侧滑动</b> 转向　<b>互动键</b> 办事</div>
+  <!-- 移动端触控层 -->
+  <div id="touch-ui">
+    <div id="joy-base"><div id="joy-ring"></div><div id="joy-knob"></div><span class="joy-label">行走</span></div>
+    <div id="touch-right">
+      <button id="btn-touch-pause" class="tbtn small" aria-label="暂停">Ⅱ</button>
+      <button id="btn-touch-e" class="tbtn main" aria-label="互动">互动</button>
+    </div>
+  </div>
 </div>
 
 <!-- 史实讲解卡 -->
@@ -419,21 +534,6 @@ h1.title{font-size:64px;letter-spacing:10px;color:var(--red);text-shadow:0 2px 0
   <div id="cine-comic" style="display:none;"><img id="cine-comic-img" alt="连环画分镜"><span class="cine-comic-tag">连环画</span></div>
 </div>
 
-<!-- 课后一问 -->
-<div class="overlay" id="ov-quiz"><div class="paper-card" style="width:560px;">
-  <div class="tag">· 课后一问 · 想一想刚才的历史</div>
-  <h3 id="quiz-title" style="font-size:19px;">—</h3>
-  <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
-    <button class="btn ghost choice-btn" id="quiz-a">—</button>
-    <button class="btn ghost choice-btn" id="quiz-b">—</button>
-    <button class="btn ghost choice-btn" id="quiz-c">—</button>
-  </div>
-  <div class="quiz-fb" id="quiz-fb"></div>
-  <div class="row-gap" style="justify-content:flex-end;margin-top:8px;">
-    <button class="btn small" id="quiz-next" style="display:none;">查看战报</button>
-  </div>
-</div></div>
-
 <!-- 结尾历史课堂 -->
 <div class="overlay" id="ov-epi"><div class="paper-card epi-card">
   <div class="tag">· 结尾历史课堂 ·<span id="epi-voice">🔊 声音讲解中（可点击跳过按钮关闭）</span></div>
@@ -495,8 +595,8 @@ h1.title{font-size:64px;letter-spacing:10px;color:var(--red);text-shadow:0 2px 0
   <h3>怎么玩</h3>
   <div class="tag">三分钟上手</div>
   <ul class="story-points">
-    <li><b>行走</b>：WASD 或方向键；按住鼠标拖动转视角。</li>
-    <li><b>互动</b>：走到金圈处按 E（或点右侧任务条），与战友、线索碑、渡口对话。</li>
+    <li><b>行走</b>：电脑用 WASD 或方向键、按住鼠标拖动转视角；<b>手机用左下摇杆行走、在屏幕右侧滑动转视角</b>。</li>
+    <li><b>互动</b>：走到金圈处按 E（或点右侧任务条；手机点右下「互动」），与战友、线索碑、渡口对话。</li>
     <li><b>潜行突围</b>：遇到敌人封锁时没有枪——靠草垛石堆隐蔽，绕开敌人地上的黄色视野锥；变红就是被发现了（生命 -1，退回隐蔽点）。所有角色都要走这一段。</li>
     <li><b>岗位任务</b>：行军结束后每名角色会接到岗位专属任务——通讯员避巡逻送信、卫生员包扎伤员、司号员吹号鼓劲、炊事员采食材煮饭、侦察兵登高侦察、文书员记录见闻。</li>
     <li><b>解密</b>：部分关卡有三块线索碑，碑上标了「第几位」，按 1→2→3 顺序拨出口令。</li>
@@ -1495,7 +1595,7 @@ function buildWorld(){
   const lv=G.lv;
   if(!renderer){
     renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<900?1.5:2));
   }
   renderer.setSize(innerWidth,innerHeight,false);
   scene=new THREE.Scene();
@@ -1715,7 +1815,7 @@ const SAVE_KEY='snzt_v3';
 const CN_NUM=['一','二','三','四','五','六','七','八','九','十'];
 const PHASE_TEXT={gather:'收拾行装',march:'奔袭行军',role:'岗位任务',sneak:'潜行突围',puzzle:'破解口令',done:'战役完成'};
 
-function freshSave(){ return {role:null,progress:{},codex:[],extras:[],read:{},story:{},badges:[]}; }
+function freshSave(){ return {role:null,progress:{},codex:[],extras:[],read:{},story:{}}; }
 let save=freshSave();
 try{ let raw=localStorage.getItem(SAVE_KEY); if(!raw) raw=localStorage.getItem('snzt_save_v2'); if(raw){ const s=JSON.parse(raw); if(s&&typeof s==='object') save=Object.assign(save,s); } }catch(e){}
 function commitSave(){ try{ localStorage.setItem(SAVE_KEY,JSON.stringify(save)); }catch(e){} }
@@ -1821,8 +1921,10 @@ const ROOM_PLAYS=[
 /* ---------------- 通用 UI ---------------- */
 function showScreen(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); $(id).classList.add('active'); }
 let toastTimer=null,flashTimer=null;
-function toast(msg,ms=2500){ const t=$('toast'); t.textContent=msg; t.style.display='block'; clearTimeout(toastTimer); toastTimer=setTimeout(()=>{t.style.display='none';},ms); }
-function goalFlash(msg){ const g=$('hud-goal-flash'); g.textContent=msg; g.style.display='block'; clearTimeout(flashTimer); flashTimer=setTimeout(()=>{g.style.display='none';},3200); }
+const IS_TOUCH=(typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches)||('ontouchstart' in window);
+function uiText(s){ return IS_TOUCH?String(s).replace(/按 E\s*/g,'点「互动」').replace(/按空格\s*/g,'点「动手」'):s; }
+function toast(msg,ms=2500){ const t=$('toast'); t.textContent=uiText(msg); t.style.display='block'; clearTimeout(toastTimer); toastTimer=setTimeout(()=>{t.style.display='none';},ms); }
+function goalFlash(msg){ const g=$('hud-goal-flash'); g.textContent=uiText(msg); g.style.display='block'; clearTimeout(flashTimer); flashTimer=setTimeout(()=>{g.style.display='none';},3200); }
 let actx=null;
 function beep(freq=660,dur=.12,type='sine',vol=.12){
   try{ if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
@@ -1910,10 +2012,9 @@ if(save.role){ $('btn-continue-game').style.display='inline-block'; }
 
 function buildRoleGrid(){
   const g=$('role-grid'); g.innerHTML='';
-  const SNOTE={txy:'潜行加成：哨兵视野 −1 米',wsw:'潜行挑战：哨兵巡逻 +0.12'};
   ROLES.forEach(r=>{
     const d=document.createElement('div'); d.className='role-card'; d.dataset.id=r.id;
-    d.innerHTML='<img src="'+r.portrait+'" alt="'+r.name+'"><div class="rname">'+r.name+'</div><div class="ritem">'+r.item+'</div><div class="rdesc">'+r.desc+'</div>'+(SNOTE[r.id]?('<div class="rmod">'+SNOTE[r.id]+'</div>'):'');
+    d.innerHTML='<img src="'+r.portrait+'" alt="'+r.name+'"><div class="rname">'+r.name+'</div><div class="ritem">'+r.item+'</div><div class="rdesc">'+r.desc+'</div>';
     d.onclick=()=>{ beep(560); pendingRole=r.id; document.querySelectorAll('.role-card').forEach(c=>c.classList.remove('sel')); d.classList.add('sel'); $('btn-role-ok').disabled=false; };
     g.appendChild(d);
   });
@@ -2020,15 +2121,6 @@ function openCodex(fromGame){
   });
   list.innerHTML=html;
   $('codex-count').textContent='已收集 '+got+' / '+total+' 条 · 记录让历史长久流传';
-  // 集齐奖励：进度条 + 预先展示的奖励内容（complete-set 卡：组开始时就让玩家看到奖励）
-  if(!save.badges) save.badges=[];
-  const st=codexBadgesState();
-  const pct=Math.round(got/total*100);
-  const badgeHtml=save.badges.includes('gold')?'<span class="badge-tag gold">🥇 金色记录员</span>'
-    :(save.badges.includes('historian')?'<span class="badge-tag">🏅 历史记录员</span>':'');
-  $('codex-count').innerHTML='已收集 '+got+' / '+total+' 条 · 记录让历史长久流传'+badgeHtml+
-    '<div class="codex-bar"><div style="width:'+pct+'%"></div></div>'+
-    '<div class="codex-goal">'+(st.n>=10?('通用 10 条 ✅'+(st.all?' · 全部 20 条 ✅ 徽章已全部拿到！':' · 再收 '+ (10-st.h) +' 条隐藏笔记（小小文书员）拿金色徽章')):('通用笔记 '+st.n+'/10 → 「历史记录员」徽章 · 全部 20 条 → 「金色记录员」'))+'</div>';
   $('ov-codex').classList.add('active');
 }
 $('btn-codex-ok').onclick=()=>$('ov-codex').classList.remove('active');
@@ -2041,7 +2133,7 @@ function startLevel(idx){
   const lv=LEVELS[idx]; if(!lv) return;
   ['ov-result','ov-popup','ov-line','ov-choice','ov-pause','ov-codex','ov-puzzle','ov-help'].forEach(id=>$(id).classList.remove('active'));
   G={idx,lv,role:ROLES.find(r=>r.id===save.role)||ROLES[0],
-     keys:{},taskIdx:0,failCount:0,sink:0,timer:lv.timer||0,
+     keys:{},touchMove:{x:0,y:0},taskIdx:0,failCount:0,sink:0,timer:lv.timer||0,
      gotCodex:false,over:false,paused:false,failing:false,
      popupOpen:false,lineOpen:false,choiceOpen:false,puzzleOpen:false,storyOpen:false,
      choiceDone:false,popupShown:false,flagsDone:false,wasInPatch:false,
@@ -2071,7 +2163,7 @@ function buildRoom(){
   G.scene='room'; G.phase='gather';
   if(!renderer){
     renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<900?1.5:2));
   }
   renderer.setSize(innerWidth,innerHeight,false);
   scene=new THREE.Scene();
@@ -2464,42 +2556,23 @@ function readClue(c){
     toast('第'+CN_NUM[c.idx]+'位数字记下了（线索 '+(G.clues.filter(x=>x.got).length)+'/'+G.clues.length+'）');
   });
 }
-/* 图鉴授勋（complete-set 卡：集齐整组才兑现，且奖励要提前展示） */
-function codexBadgesState(){
-  const n=LEVELS.filter(lv=>save.codex.includes('n'+lv.id)).length;
-  const h=LEVELS.filter(lv=>save.extras.includes('e'+lv.id)).length;
-  return {n,h,all:n>=10&&h>=10};
-}
-function checkCodexBadge(){
-  if(!save.badges) save.badges=[];
-  const st=codexBadgesState();
-  if(st.n>=10&&!save.badges.includes('historian')){
-    save.badges.push('historian'); commitSave(); beep(1046,.32,'triangle');
-    toast('🏅 集齐 10 条通用历史笔记——获得徽章「历史记录员」！',4600);
-  }
-  if(st.all&&!save.badges.includes('gold')){
-    save.badges.push('gold'); commitSave(); beep(1318,.4,'triangle');
-    toast('🥇 全部 20 条笔记收齐——获得金色徽章「金色记录员」！你把长征记了下来。',5200);
-  }
-}
 function pickCodex(){
   if(!collectMesh||G.gotCodex) return;
   G.gotCodex=true;
   if(!save.codex.includes('n'+G.lv.id)) save.codex.push('n'+G.lv.id);
   commitSave(); collectMesh.visible=false;
   beep(980,.25,'triangle'); toast('✦ 收集到历史笔记「'+CODEX[G.lv.id].title+'」，已存入图鉴');
-  checkCodexBadge();
 }
 
 function showLine(name,text,cb){
   G.lineOpen=true;
-  $('line-name').textContent=name; $('line-text').textContent=text;
+  $('line-name').textContent=name; $('line-text').textContent=uiText(text);
   $('ov-line').classList.add('active');
   $('btn-line-ok').onclick=()=>{ $('ov-line').classList.remove('active'); G.lineOpen=false; if(cb)cb(); };
 }
 function showPopup(p,cb){
   G.popupOpen=true; beep(520,.2,'triangle');
-  $('popup-title').textContent=p.title; $('popup-text').textContent=p.text;
+  $('popup-title').textContent=p.title; $('popup-text').textContent=uiText(p.text);
   $('ov-popup').classList.add('active');
   $('btn-popup-ok').onclick=()=>{ $('ov-popup').classList.remove('active'); G.popupOpen=false; if(cb)cb(); };
 }
@@ -2508,16 +2581,8 @@ function showChoice(){
   $('choice-a').textContent='先去照看伤员 / 战友（稳妥行事）';
   $('choice-b').textContent='先去警戒位站岗（任务优先）';
   $('ov-choice').classList.add('active');
-  const done=(which)=>{
-    $('ov-choice').classList.remove('active'); G.choiceOpen=false;
-    // 两个分支各有一段不同的回应：选择被队伍记住，而不是同一句客套话
-    if(which==='a'){
-      showLine(G.role.name,'你俯下身查看伤员的绷带，又替他掖了掖毯子——卫生员朝你点点头：有你在，大家心里都踏实。',()=>afterTaskAdvance());
-    }else{
-      showLine(G.role.name,'你提着枪站上警戒位，目光扫过街口的每一个影子——班长拍拍你的肩：哨位交给你，稳。',()=>afterTaskAdvance());
-    }
-  };
-  $('choice-a').onclick=()=>done('a'); $('choice-b').onclick=()=>done('b');
+  const done=()=>{ $('ov-choice').classList.remove('active'); G.choiceOpen=false; toast('无论先做什么，队伍都记住了你的担当'); afterTaskAdvance(); };
+  $('choice-a').onclick=done; $('choice-b').onclick=done;
 }
 
 /* ================================================================
@@ -3041,12 +3106,6 @@ const SNEAK_FLAVOR={
  zcb:{banner:'敌后侦察 · 数清敌人布防，别被发现',arrive:'布防看清楚了：三道哨、两挺机枪。回去报给连长。'},
  wsw:{banner:'夜里行军 · 护好文件，躲开巡逻队',arrive:'文件一页不少。这段夜路，值得记下来。'}
 };
-/* 岗位差异化数值（class-dependent 卡：差异要让玩家看得见，不能只写在台词里）
-   侦察兵受过隐蔽训练：哨兵视野锥对他缩短 1 米；文书员夜间护送文件：哨兵换防更勤（+0.12 m/s） */
-const ROLE_SNEAK_MOD={
- txy:{range:-1.0,note:'你是侦察兵：受过隐蔽训练，哨兵的视野锥对你缩短 1 米'},
- wsw:{speed:.12,note:'夜里护着文件赶路，哨兵巡逻换防更勤（速度 +0.12）'}
-};
 
 /* ================================================================
    潜行突围 —— 通讯员没有枪，只能躲
@@ -3070,18 +3129,16 @@ function startSneak(flavor){
   const goalZ=bridge?-24:-48, goalX=bridge?0:pathX(goalZ);
   G.sneak={goal:{x:goalX,z:goalZ},covers:[],startZ,spot:0,cleared:false,hidden:false,flavor};
   G.sneak.ring=sneakGoalMesh(goalX,goalZ);
-  const mod=(G.role&&ROLE_SNEAK_MOD[G.role.id])||{};
   const mk=(o)=>{
-    const rng=Math.max(3.5,(o.range||8.5)+(mod.range||0));
     const g=buildEnemyMesh(o.officer?'officer':'soldier');
-    const cone=visionCone(rng,o.half||.66);
+    const cone=visionCone(o.range||8.5,o.half||.66);
     g.add(cone);
     const onBridge=bridge&&Math.abs(o.x0)<3;
     g.position.set(o.x0,onBridge?.42:terrainH(o.x0,o.z0),o.z0);
     g.rotation.y=o.axis==='z'?0:Math.PI/2;
     scene.add(g);
     G.patrols.push({mesh:g,cone,x1:o.x1,x2:o.x2,z1:o.z1,z2:o.z2,dir:Math.random()<.5?1:-1,
-      speed:o.speed+(mod.speed||0),axis:o.axis,range:rng,half:o.half||.66,facing:g.rotation.y});
+      speed:o.speed,axis:o.axis,range:o.range||8.5,half:o.half||.66,facing:g.rotation.y});
     G.roleMeshes.push(g);
   };
   if(bridge){
@@ -3108,7 +3165,7 @@ function startSneak(flavor){
   $('act-1-text').textContent='潜行接近';
   $('act-2-text').textContent='躲开视野锥 · 贴草垛石堆隐蔽';
   goalFlash('敌人封锁了道路：绕开视野锥，摸到红旗处');
-  toast('地面上黄色扇形是敌人视野，变红说明你被发现了——快躲到草垛后面'+(mod.note?('　★ '+mod.note):''),4800);
+  toast('地面上黄色扇形是敌人视野，变红说明你被发现了——快躲到草垛后面',4200);
   beep(200,.32,'square',.13);
 }
 function updateSneak(dt,now){
@@ -3118,18 +3175,8 @@ function updateSneak(dt,now){
   G.patrols.forEach(p=>{ if(patrolStep(p,dt,hidden)) seen=true; });
   if(seen) sn.spot=Math.min(1,(sn.spot||0)+dt*1.35);
   else sn.spot=Math.max(0,(sn.spot||0)-dt*.95);
-  // 怀疑阶段要有实际后果：半满时哨兵警觉、加速换防，回落后解除——满格才是软失败
-  if(sn.spot>=.5&&!sn.alerted){
-    sn.alerted=true; beep(520,.28,'square',.14);
-    goalFlash('哨兵警觉了，巡逻加快——快进掩体，等警戒回落！');
-    G.patrols.forEach(p=>{ if(!p.spd0) p.spd0=p.speed; p.speed=p.spd0*1.35; });
-  }
-  if(sn.alerted&&sn.spot<.25){
-    sn.alerted=false;
-    G.patrols.forEach(p=>{ if(p.spd0) p.speed=p.spd0; });
-  }
   const bars=Math.round(sn.spot*6);
-  $('banner-sub').textContent='　（'+(hidden?'已隐蔽 · ':'')+'警戒 '+('▮'.repeat(bars))+('▯'.repeat(6-bars))+(sn.alerted?' · ⚠':'')+'）';
+  $('banner-sub').textContent='　（'+(hidden?'已隐蔽 · ':'')+'警戒 '+('▮'.repeat(bars))+('▯'.repeat(6-bars))+'）';
   if(sn.ring) sn.ring.scale.setScalar(1+Math.sin(now/300)*.05);
   if(sn.spot>=1&&!G.failing&&!G.over) sneakBusted();
 }
@@ -3159,9 +3206,8 @@ function resetSneak(){
     p.dir=i%2?-1:1;
     if(p.axis==='z') p.mesh.position.z=p.dir>0?p.z1:p.z2;
     else p.mesh.position.x=p.dir>0?p.x1:p.x2;
-    if(p.spd0) p.speed=p.spd0;   // 解除警觉加速
   });
-  sn.spot=0; sn.alerted=false;
+  sn.spot=0;
 }
 function resetRole(){
   if(!G.roleEntry) return;
@@ -3251,7 +3297,7 @@ function renderPuzzle(){
   updateDialUI();
 }
 function updateDialUI(){
-  for(let i=0;i<3;i++){ const el=$('dial-'+i); if(el){ el.textContent=G.dials[i]; el.classList.remove('ok','bad'); } }
+  for(let i=0;i<3;i++){ const el=$('dial-'+i); if(el) el.textContent=G.dials[i]; }
 }
 function confirmPuzzle(){
   const p=PUZZLE[G.lv.id]; if(!p) return;
@@ -3262,19 +3308,10 @@ function confirmPuzzle(){
     finishLevel();
   }else{
     G.puzzleAttempts++;
+    const card=document.querySelector('#ov-puzzle .paper-card');
+    if(card){ card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
     beep(180,.2,'square',.12);
-    // 逐位对比：对的位保持点亮，错的位变红抖动（顺序谜题卡：反馈要落在错的那一步，不整体重来）
-    const wrongs=[];
-    for(let i=0;i<3;i++){
-      const el=$('dial-'+i); if(!el) continue;
-      const ok=(G.dials[i]+'')===(p.code[i]+'');
-      el.classList.toggle('ok',ok); el.classList.remove('bad');
-      if(!ok){ wrongs.push(i); void el.offsetWidth; el.classList.add('bad'); }
-    }
-    const which=wrongs.map(i=>'第'+CN_NUM[i]+'位').join('、');
-    $('puzzle-hint').textContent=G.puzzleAttempts>=2
-      ?(wrongs.length?('提示：'+p.hint+'　（'+which+'不对，其余已经对了）'):('提示：'+p.hint))
-      :(wrongs.length?(which+'不对，其余已经拨对了。'):('口令不对，再看看线索碑上的数字。'));
+    $('puzzle-hint').textContent=G.puzzleAttempts>=2?('提示：'+p.hint):'口令不对，再看看线索碑上的数字。';
   }
 }
 
@@ -3319,7 +3356,7 @@ function finishLevel(){
   prog.unlocked=Math.max(prog.unlocked,Math.min(G.idx+2,10));
   let extraHtml='';
   if(save.role==='wsw'){
-    if(!save.extras.includes('e'+G.lv.id)){ save.extras.push('e'+G.lv.id); extraHtml='<div id="result-extra">✦ 文书员专属：解锁隐藏历史笔记「'+EXTRA[G.lv.id].title+'」，已存入图鉴</div>'; checkCodexBadge(); }
+    if(!save.extras.includes('e'+G.lv.id)){ save.extras.push('e'+G.lv.id); extraHtml='<div id="result-extra">✦ 文书员专属：解锁隐藏历史笔记「'+EXTRA[G.lv.id].title+'」，已存入图鉴</div>'; }
   }else if(G.gotCodex){
     extraHtml='<div id="result-extra">✦ 已收集历史笔记「'+CODEX[G.lv.id].title+'」，存入图鉴</div>';
   }else{
@@ -3342,45 +3379,6 @@ function finishLevel(){
 function epiSpeechText(ep){
   return ep.title+'。战役结果：'+ep.result+'。'+ep.marks.map(m=>'重要史迹：'+m.text).join('');
 }
-/* 课后一问：每关课堂结尾 1 道单选（trivia 卡：答错只是不得分、当场复述答案，不惩罚不扣星） */
-const QUIZ={
- 1:{q:'红 34 师师长陈树湘牺牲时年仅多少岁？',opts:['19 岁','29 岁','39 岁'],a:1,fb:'他负伤被俘后从伤口绞断肠子壮烈牺牲，年仅 29 岁。'},
- 2:{q:'强渡乌江时，乡亲们帮红军用什么扎筏子？',opts:['自家门板和竹排','铁皮船','缴获的轮船'],a:0,fb:'竹排一次次被激流冲回，乡亲们卸下门板帮红军扎筏，又把新筏推进水里。'},
- 3:{q:'「打得赢就打，打不赢就走」体现了什么？',opts:['坚决死守到底','实事求是、保存有生力量','猛冲猛打不怕牺牲'],a:1,fb:'一渡赤水正是这一朴素共识的开始——实事求是从这里刻进了行军路。'},
- 4:{q:'遵义会议确立了谁的领导地位？',opts:['博古','李德','以毛泽东为代表的正确路线'],a:2,fb:'在最危急的关头，党挽救了红军、挽救了中国革命——这是生死攸关的转折点。'},
- 5:{q:'四渡赤水被毛泽东称为自己的什么？',opts:['「得意之笔」','「伤心之地」','「运气之战」'],a:0,fb:'几十万追兵被牵着鼻子走，始终摸不清红军真正的去向。'},
- 6:{q:'红军靠几只木船把两万人渡过金沙江？',opts:['7 只','70 只','700 只'],a:0,fb:'皎平渡 7 只木船、37 名船工，九天九夜昼夜不停摆渡。'},
- 7:{q:'泸定桥上横着多少根铁索？',opts:['13 根','22 根','31 根'],a:0,fb:'13 根铁索——22 是突击队员的人数，别记混了。'},
- 8:{q:'翻夹金山时定下的规矩是？',opts:['快走别回头','再累也不许坐下','大声唱歌壮胆'],a:1,fb:'「不许坐下」这条规矩，是用生命换来的——一坐下，就再也起不来。'},
- 9:{q:'《金色的鱼钩》里，老班长用什么钓鱼？',opts:['铁丝弯的钩','缝衣针弯成的鱼钩','向老乡借的银钩'],a:1,fb:'老班长用缝衣针弯成鱼钩，把鱼汤留给伤病员，自己嚼草根和鱼骨头。'},
- 10:{q:'长征历时多久、走了多少里？',opts:['三十六天 · 两千里','三百六十八天 · 约二万五千里','整整一年 · 五千里'],a:1,fb:'历时三百六十八天、纵横十余省、行程约二万五千里。'},
-};
-function openQuiz(){
-  const q=QUIZ[G.lv.id];
-  const goResult=()=>{ $('ov-quiz').classList.remove('active'); $('ov-result').classList.add('active'); };
-  if(!q){ goResult(); return; }
-  G.quizOpen=true; stopSpeak();
-  $('quiz-title').textContent='课后一问 · '+q.q;
-  ['quiz-a','quiz-b','quiz-c'].forEach((id,i)=>{
-    const b=$(id); b.textContent=q.opts[i]; b.disabled=false; b.style.display='block';
-    b.onclick=()=>{
-      const ok=i===q.a;
-      if(ok){ if(!G.quizStats) G.quizStats={got:0}; G.quizStats.got++; }
-      $('quiz-fb').innerHTML=ok
-        ?('✅ 答对了！'+q.fb)
-        :('📖 正确答案：「'+q.opts[q.a]+'」。'+q.fb);
-      $('quiz-fb').className='quiz-fb '+(ok?'good':'fix');
-      ['quiz-a','quiz-b','quiz-c'].forEach(x=>$(x).disabled=true);
-      $('quiz-next').style.display='inline-block';
-      beep(ok?880:300,.22,ok?'triangle':'square',ok?.12:.09);
-    };
-  });
-  $('quiz-next').style.display='none';
-  $('quiz-fb').textContent=''; $('quiz-fb').className='quiz-fb';
-  $('ov-quiz').classList.add('active');
-}
-$('quiz-next').onclick=()=>{ $('ov-quiz').classList.remove('active'); if(G){ $('ov-result').classList.add('active');
-  if(G.quizStats&&G.quizStats.got){ const d=document.createElement('div'); d.innerHTML='<div id="result-extra">✎ 课后一问答对了，这段历史你记住了。</div>'; $('result-extra').appendChild(d.firstChild); } } };
 function showEpilogue(){
   const ep=EPILOGUE[G.lv.id]; if(!ep){ $('ov-result').classList.add('active'); return; }
   $('epi-title').textContent=ep.title;
@@ -3390,7 +3388,7 @@ function showEpilogue(){
   $('ov-epi').classList.add('active');
   speak(epiSpeechText(ep));
 }
-$('btn-epi-ok').onclick=()=>{ $('ov-epi').classList.remove('active'); stopSpeak(); if(G) openQuiz(); };
+$('btn-epi-ok').onclick=()=>{ $('ov-epi').classList.remove('active'); stopSpeak(); if(G) $('ov-result').classList.add('active'); };
 $('btn-epi-replay').onclick=()=>{ if(G){ const ep=EPILOGUE[G.lv.id]; if(ep) speak(epiSpeechText(ep)); } };
 $('btn-result-map').onclick=()=>{ closeGame(); openMap(); };
 $('btn-result-next').onclick=()=>{ const i=G?G.idx:0; closeGame(); startLevel(Math.min(i+1,9)); };
@@ -3508,6 +3506,7 @@ function endMiniGame(finished){
 /* ================================================================
    输入
 ================================================================ */
+const TOUCH={joyId:null,lookId:null,lastX:0,lastY:0,lastTouch:0};
 addEventListener('keydown',e=>{
   if(MINI.active&&!MINI.active.done&&e.code==='Space'){ e.preventDefault(); miniStop(); return; }
   if(!G) return;
@@ -3518,6 +3517,7 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>{ if(G) G.keys[e.code]=false; });
 canvas.addEventListener('mousedown',e=>{
+  if(performance.now()-TOUCH.lastTouch<800) return; // 触屏合成的鼠标事件不重复处理
   if(!G||G.paused) return;
   G.dragOn=true; G.dragMoved=0; G.lastX=e.clientX; G.lastY=e.clientY;
   canvas.classList.add('dragging');
@@ -3541,6 +3541,70 @@ addEventListener('resize',()=>{
   if(renderer){ renderer.setSize(innerWidth,innerHeight,false); }
   if(camera3){ camera3.aspect=innerWidth/innerHeight; camera3.updateProjectionMatrix(); }
 });
+
+/* ---------- 移动端触控：摇杆行走 / 右侧滑动转向 / 大按钮 ---------- */
+function joyVector(e){
+  const base=$('joy-base'); if(!base) return;
+  const r=base.getBoundingClientRect();
+  const cx=r.left+r.width/2, cy=r.top+r.height/2, max=r.width*.38;
+  let dx=e.clientX-cx, dy=e.clientY-cy;
+  const len=Math.hypot(dx,dy);
+  if(len>max){ dx=dx/len*max; dy=dy/len*max; }
+  else if(len<max*.14){ dx=0; dy=0; }
+  if(G) G.touchMove={x:dx/max,y:dy/max};
+  const knob=$('joy-knob'); if(knob) knob.style.transform='translate('+dx+'px,'+dy+'px)';
+}
+function joyReset(){
+  TOUCH.joyId=null;
+  if(G) G.touchMove={x:0,y:0};
+  const knob=$('joy-knob'); if(knob) knob.style.transform='translate(0,0)';
+}
+function setupTouch(){
+  const base=$('joy-base'); if(!base) return;
+  base.addEventListener('pointerdown',e=>{
+    TOUCH.lastTouch=performance.now();
+    if(!G||G.paused) return;
+    TOUCH.joyId=e.pointerId;
+    if(base.setPointerCapture) base.setPointerCapture(e.pointerId);
+    joyVector(e); e.preventDefault();
+  });
+  base.addEventListener('pointermove',e=>{
+    if(TOUCH.joyId!==e.pointerId) return;
+    joyVector(e); e.preventDefault();
+  });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>base.addEventListener(t,e=>{
+    if(TOUCH.joyId===e.pointerId) joyReset();
+  }));
+  // 屏幕右侧滑动 = 转视角（左侧留给摇杆）
+  canvas.addEventListener('touchstart',e=>{
+    TOUCH.lastTouch=performance.now();
+    if(!G||G.paused||e.touches.length!==1) return;
+    const t=e.touches[0];
+    if(t.clientX<innerWidth*.32) return;
+    TOUCH.lookId=t.identifier; TOUCH.lastX=t.clientX; TOUCH.lastY=t.clientY;
+    e.preventDefault();
+  },{passive:false});
+  canvas.addEventListener('touchmove',e=>{
+    if(TOUCH.lookId===null||!G) return;
+    for(const t of e.touches){
+      if(t.identifier===TOUCH.lookId){
+        G.yaw-=(t.clientX-TOUCH.lastX)*.006;
+        G.pitch=Math.min(1.2,Math.max(.16,G.pitch+(t.clientY-TOUCH.lastY)*.004));
+        TOUCH.lastX=t.clientX; TOUCH.lastY=t.clientY;
+        break;
+      }
+    }
+    e.preventDefault();
+  },{passive:false});
+  const endLook=()=>{ TOUCH.lookId=null; };
+  canvas.addEventListener('touchend',endLook);
+  canvas.addEventListener('touchcancel',endLook);
+  document.addEventListener('gesturestart',e=>e.preventDefault());
+  const eBtn=$('btn-touch-e'), pBtn=$('btn-touch-pause');
+  if(eBtn) eBtn.onclick=()=>{ TOUCH.lastTouch=performance.now(); tryInteract(); };
+  if(pBtn) pBtn.onclick=()=>{ TOUCH.lastTouch=performance.now(); togglePause(); };
+}
+setupTouch();
 
 /* ================================================================
    主循环
@@ -3628,6 +3692,7 @@ function moveWorld(dt){
   if(G.keys['KeyS']||G.keys['ArrowDown'])mz+=1;
   if(G.keys['KeyA']||G.keys['ArrowLeft'])mx-=1;
   if(G.keys['KeyD']||G.keys['ArrowRight'])mx+=1;
+  if(G.touchMove){ mx+=G.touchMove.x; mz+=G.touchMove.y; }
   const moving=(mx||mz);
   if(moving){
     const len=Math.hypot(mx,mz); mx/=len; mz/=len;
@@ -3687,6 +3752,7 @@ function updateRoom(dt,now){
   if(G.keys['KeyS']||G.keys['ArrowDown'])mz+=1;
   if(G.keys['KeyA']||G.keys['ArrowLeft'])mx-=1;
   if(G.keys['KeyD']||G.keys['ArrowRight'])mx+=1;
+  if(G.touchMove){ mx+=G.touchMove.x; mz+=G.touchMove.y; }
   if(mx||mz){
     const len=Math.hypot(mx,mz); mx/=len; mz/=len;
     const fx=-Math.sin(G.yaw),fz=-Math.cos(G.yaw);

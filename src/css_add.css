@@ -157,3 +157,122 @@
   background:#2E2A1E;border-radius:2px;box-shadow:0 0 4px rgba(0,0,0,.5);
 }
 #mini-score{margin-top:10px;font-size:15px;color:var(--red-d,#8E2C22);font-weight:bold;letter-spacing:1px;}
+
+/* ================= 移动端 / 触屏适配 ================= */
+#touch-ui{display:none;}
+#hud-ctrl-touch{display:none;bottom:22px;left:16px;font-size:11.5px;color:#EFE6D0;
+  background:rgba(62,74,46,.82);padding:6px 10px;border-radius:7px;line-height:1.7;letter-spacing:.5px;}
+#hud-ctrl-touch b{color:#F0D896;}
+
+@media (pointer:coarse),(max-width:820px){
+  html,body{touch-action:manipulation;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}
+  #c3d{touch-action:none;}
+  .paper-card,.role-grid,.clue-list,#codex-list{touch-action:pan-y;}
+
+  /* ---- 标题 / 选人 / 地图：窄屏重排 ---- */
+  h1.title{font-size:clamp(38px,10vw,64px);letter-spacing:6px;}
+  .subtitle{font-size:15px;letter-spacing:4px;}
+  .menu-desc{font-size:13px;letter-spacing:1px;text-align:center;padding:0 16px;}
+  #screen-menu .row-gap,#screen-role .row-gap{flex-wrap:wrap;justify-content:center;gap:10px;}
+  .btn{font-size:17px;padding:10px 22px;letter-spacing:2px;}
+  .btn.ghost{font-size:14px;padding:8px 16px;}
+  .btn.small{font-size:13px;padding:6px 12px;}
+  #screen-role h2,#screen-map h2{font-size:25px;letter-spacing:3px;}
+  .role-tip{font-size:13px;margin:6px 0 14px;text-align:center;padding:0 12px;}
+  .role-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:96vw;max-height:64vh;overflow-y:auto;padding:6px 2px;}
+  .role-card{padding:8px 6px 10px;}
+  .role-card img{height:94px;}
+  .role-card .rname{font-size:15px;margin-top:6px;}
+  .role-card .ritem{font-size:11px;}
+  .role-card .rdesc{font-size:10.5px;line-height:1.45;min-height:42px;}
+  .map-wrap{flex-direction:column;align-items:center;gap:10px;width:100%;margin-top:10px;}
+  #map-svg{width:100%;height:auto;max-width:760px;}
+  .map-panel{width:100%;padding:12px;}
+  .map-panel h3{font-size:18px;}
+  .map-panel #map-lv-goal{font-size:12.5px;line-height:1.6;}
+  .map-btns{flex-direction:row;flex-wrap:wrap;gap:8px;}
+  .map-btns .btn{flex:1 1 42%;padding:8px 4px;font-size:13px;}
+  .back-row{position:static;margin-top:10px;}
+
+  /* ---- 游戏 HUD：让出左下摇杆区 / 右下互动区 ---- */
+  #minimap-wrap{top:8px;left:8px;gap:4px;}
+  #minimap{width:88px;height:88px;border-width:3px;}
+  #hud-level{font-size:11px;padding:3px 8px;letter-spacing:1px;}
+  #hud-hp{top:8px;left:104px;padding:4px 8px;gap:3px;}
+  #hud-hp .heart{font-size:15px;}
+  #hud-hp .hp-label{font-size:10.5px;}
+  #phase-badge{top:44px;left:104px;font-size:11px;padding:4px 9px;letter-spacing:1px;}
+  #hud-timer{top:78px;left:104px;font-size:12px;padding:3px 9px;}
+  #hud-actions{right:8px;bottom:296px;gap:7px;}
+  .act-btn{min-width:0;padding:7px 10px;font-size:12.5px;letter-spacing:.5px;gap:5px;}
+  .act-btn .ico{font-size:11px;padding:1px 4px;}
+  .act-btn.clue{font-size:11.5px;}
+  .round-btn{width:50px;height:50px;border-width:2px;font-size:11px;letter-spacing:0;}
+  #hud-banner{bottom:6px;max-width:calc(100% - 24px);padding:7px 12px;font-size:12px;letter-spacing:.5px;
+    white-space:normal;text-align:center;gap:7px;}
+  #hud-banner .bang{width:20px;height:20px;font-size:12px;}
+  #hud-banner .sub{font-size:11px;}
+  #hud-ctrl{display:none;}
+  #hud-ctrl-touch{display:block;top:152px;left:8px;bottom:auto;max-width:64vw;font-size:10px;padding:4px 8px;}
+
+  /* ---- 虚拟摇杆 + 互动 / 暂停 ---- */
+  #touch-ui{display:block;position:absolute;inset:0;z-index:13;pointer-events:none;}
+  #joy-base{position:absolute;left:18px;bottom:96px;width:124px;height:124px;border-radius:50%;
+    background:radial-gradient(circle at 38% 32%,rgba(248,241,223,.72),rgba(223,205,164,.42));
+    border:2px solid rgba(138,123,92,.85);box-shadow:0 4px 16px rgba(0,0,0,.35),inset 0 0 14px rgba(120,90,40,.18);
+    pointer-events:auto;touch-action:none;}
+  #joy-ring{position:absolute;inset:18px;border:1.5px dashed rgba(142,44,34,.45);border-radius:50%;}
+  #joy-knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#F8F1DF,#D9C69B);border:2.5px solid #8E2C22;
+    box-shadow:0 3px 10px rgba(60,40,10,.45);transform:translate(0,0);}
+  .joy-label{position:absolute;left:0;right:0;bottom:-17px;text-align:center;font-size:11px;color:#F7F0DF;
+    text-shadow:0 1px 4px #000;letter-spacing:2px;}
+  #touch-right{position:absolute;right:14px;bottom:100px;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:auto;}
+  .tbtn{font-family:inherit;cursor:pointer;color:#FFF3D9;border:2px solid #8E2C22;
+    background:radial-gradient(circle at 35% 28%,#C9503F,#8E2C22);font-weight:900;
+    box-shadow:0 4px 14px rgba(60,20,10,.5);touch-action:none;}
+  .tbtn.main{width:82px;height:82px;border-radius:50%;font-size:17px;letter-spacing:2px;}
+  .tbtn.small{width:46px;height:46px;border-radius:50%;font-size:17px;
+    background:radial-gradient(circle at 35% 28%,#F8F1DF,#DFCDA4);color:#8E2C22;}
+  .tbtn:active{transform:scale(.94);}
+
+  /* ---- 弹窗：窄屏可读 ---- */
+  .paper-card{padding:20px 18px;max-height:86vh;width:100%;}
+  .paper-card h3{font-size:21px;letter-spacing:2px;}
+  .paper-card p{font-size:14px;line-height:1.85;}
+  .story-points li{font-size:12.5px;line-height:1.75;}
+  .story-card #story-title{font-size:22px;}
+  #ov-puzzle .paper-card{width:100%!important;}
+  .dial-row,.dial-labels{gap:10px;}
+  .dial-up,.dial-down{width:52px;height:30px;}
+  .dial-val,.dial-labels span{width:52px;}
+  .dial-val{height:52px;font-size:27px;}
+  .dial-labels span{font-size:10.5px;}
+  .epi-item{gap:8px;}
+  .epi-item .epi-tag{font-size:10.5px;padding:2px 6px;}
+  .epi-item p{font-size:12.5px;line-height:1.75;}
+  #epi-voice{display:block;margin:4px 0 0;font-size:10px;}
+  #cine-sub{font-size:15px;max-width:92vw;line-height:1.65;}
+  #cine-comic{width:42vw;bottom:112px;}
+  #btn-cine-skip{right:10px;top:11vh;font-size:12px;padding:5px 10px;}
+  #hud-goal-flash{top:96px;font-size:12px;padding:8px 12px;letter-spacing:1px;max-width:90vw;text-align:center;}
+  #toast{font-size:13px;padding:8px 14px;letter-spacing:1px;max-width:86vw;text-align:center;}
+  #scene-card .big{font-size:24px;letter-spacing:6px;}
+}
+
+/* 横屏矮屏：压缩 HUD，避免遮挡 */
+@media (pointer:coarse) and (max-height:480px){
+  #minimap{width:66px;height:66px;}
+  #hud-level{font-size:9.5px;}
+  #hud-hp{top:6px;left:84px;}
+  #phase-badge{top:36px;left:84px;}
+  #hud-timer{top:64px;left:84px;}
+  #joy-base{width:96px;height:96px;bottom:52px;}
+  #joy-knob{width:42px;height:42px;margin:-21px 0 0 -21px;}
+  #touch-right{bottom:56px;}
+  .tbtn.main{width:64px;height:64px;font-size:14px;}
+  .tbtn.small{width:38px;height:38px;font-size:14px;}
+  #hud-actions{bottom:180px;}
+  #hud-ctrl-touch{display:none;}
+  .paper-card{max-height:92vh;padding:14px 16px;}
+}

@@ -12,7 +12,7 @@ HEAD = '''<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>少年征途 · 长征十关</title>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" onerror="window.__three_failed=true"></script>
 <style>

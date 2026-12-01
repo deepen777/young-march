@@ -248,13 +248,13 @@ function pickCodex(){
 
 function showLine(name,text,cb){
   G.lineOpen=true;
-  $('line-name').textContent=name; $('line-text').textContent=text;
+  $('line-name').textContent=name; $('line-text').textContent=uiText(text);
   $('ov-line').classList.add('active');
   $('btn-line-ok').onclick=()=>{ $('ov-line').classList.remove('active'); G.lineOpen=false; if(cb)cb(); };
 }
 function showPopup(p,cb){
   G.popupOpen=true; beep(520,.2,'triangle');
-  $('popup-title').textContent=p.title; $('popup-text').textContent=p.text;
+  $('popup-title').textContent=p.title; $('popup-text').textContent=uiText(p.text);
   $('ov-popup').classList.add('active');
   $('btn-popup-ok').onclick=()=>{ $('ov-popup').classList.remove('active'); G.popupOpen=false; if(cb)cb(); };
 }
@@ -1188,6 +1188,7 @@ function endMiniGame(finished){
 /* ================================================================
    输入
 ================================================================ */
+const TOUCH={joyId:null,lookId:null,lastX:0,lastY:0,lastTouch:0};
 addEventListener('keydown',e=>{
   if(MINI.active&&!MINI.active.done&&e.code==='Space'){ e.preventDefault(); miniStop(); return; }
   if(!G) return;
@@ -1198,6 +1199,7 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>{ if(G) G.keys[e.code]=false; });
 canvas.addEventListener('mousedown',e=>{
+  if(performance.now()-TOUCH.lastTouch<800) return; // 触屏合成的鼠标事件不重复处理
   if(!G||G.paused) return;
   G.dragOn=true; G.dragMoved=0; G.lastX=e.clientX; G.lastY=e.clientY;
   canvas.classList.add('dragging');
@@ -1221,6 +1223,70 @@ addEventListener('resize',()=>{
   if(renderer){ renderer.setSize(innerWidth,innerHeight,false); }
   if(camera3){ camera3.aspect=innerWidth/innerHeight; camera3.updateProjectionMatrix(); }
 });
+
+/* ---------- 移动端触控：摇杆行走 / 右侧滑动转向 / 大按钮 ---------- */
+function joyVector(e){
+  const base=$('joy-base'); if(!base) return;
+  const r=base.getBoundingClientRect();
+  const cx=r.left+r.width/2, cy=r.top+r.height/2, max=r.width*.38;
+  let dx=e.clientX-cx, dy=e.clientY-cy;
+  const len=Math.hypot(dx,dy);
+  if(len>max){ dx=dx/len*max; dy=dy/len*max; }
+  else if(len<max*.14){ dx=0; dy=0; }
+  if(G) G.touchMove={x:dx/max,y:dy/max};
+  const knob=$('joy-knob'); if(knob) knob.style.transform='translate('+dx+'px,'+dy+'px)';
+}
+function joyReset(){
+  TOUCH.joyId=null;
+  if(G) G.touchMove={x:0,y:0};
+  const knob=$('joy-knob'); if(knob) knob.style.transform='translate(0,0)';
+}
+function setupTouch(){
+  const base=$('joy-base'); if(!base) return;
+  base.addEventListener('pointerdown',e=>{
+    TOUCH.lastTouch=performance.now();
+    if(!G||G.paused) return;
+    TOUCH.joyId=e.pointerId;
+    if(base.setPointerCapture) base.setPointerCapture(e.pointerId);
+    joyVector(e); e.preventDefault();
+  });
+  base.addEventListener('pointermove',e=>{
+    if(TOUCH.joyId!==e.pointerId) return;
+    joyVector(e); e.preventDefault();
+  });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>base.addEventListener(t,e=>{
+    if(TOUCH.joyId===e.pointerId) joyReset();
+  }));
+  // 屏幕右侧滑动 = 转视角（左侧留给摇杆）
+  canvas.addEventListener('touchstart',e=>{
+    TOUCH.lastTouch=performance.now();
+    if(!G||G.paused||e.touches.length!==1) return;
+    const t=e.touches[0];
+    if(t.clientX<innerWidth*.32) return;
+    TOUCH.lookId=t.identifier; TOUCH.lastX=t.clientX; TOUCH.lastY=t.clientY;
+    e.preventDefault();
+  },{passive:false});
+  canvas.addEventListener('touchmove',e=>{
+    if(TOUCH.lookId===null||!G) return;
+    for(const t of e.touches){
+      if(t.identifier===TOUCH.lookId){
+        G.yaw-=(t.clientX-TOUCH.lastX)*.006;
+        G.pitch=Math.min(1.2,Math.max(.16,G.pitch+(t.clientY-TOUCH.lastY)*.004));
+        TOUCH.lastX=t.clientX; TOUCH.lastY=t.clientY;
+        break;
+      }
+    }
+    e.preventDefault();
+  },{passive:false});
+  const endLook=()=>{ TOUCH.lookId=null; };
+  canvas.addEventListener('touchend',endLook);
+  canvas.addEventListener('touchcancel',endLook);
+  document.addEventListener('gesturestart',e=>e.preventDefault());
+  const eBtn=$('btn-touch-e'), pBtn=$('btn-touch-pause');
+  if(eBtn) eBtn.onclick=()=>{ TOUCH.lastTouch=performance.now(); tryInteract(); };
+  if(pBtn) pBtn.onclick=()=>{ TOUCH.lastTouch=performance.now(); togglePause(); };
+}
+setupTouch();
 
 /* ================================================================
    主循环
@@ -1308,6 +1374,7 @@ function moveWorld(dt){
   if(G.keys['KeyS']||G.keys['ArrowDown'])mz+=1;
   if(G.keys['KeyA']||G.keys['ArrowLeft'])mx-=1;
   if(G.keys['KeyD']||G.keys['ArrowRight'])mx+=1;
+  if(G.touchMove){ mx+=G.touchMove.x; mz+=G.touchMove.y; }
   const moving=(mx||mz);
   if(moving){
     const len=Math.hypot(mx,mz); mx/=len; mz/=len;
@@ -1367,6 +1434,7 @@ function updateRoom(dt,now){
   if(G.keys['KeyS']||G.keys['ArrowDown'])mz+=1;
   if(G.keys['KeyA']||G.keys['ArrowLeft'])mx-=1;
   if(G.keys['KeyD']||G.keys['ArrowRight'])mx+=1;
+  if(G.touchMove){ mx+=G.touchMove.x; mz+=G.touchMove.y; }
   if(mx||mz){
     const len=Math.hypot(mx,mz); mx/=len; mz/=len;
     const fx=-Math.sin(G.yaw),fz=-Math.cos(G.yaw);

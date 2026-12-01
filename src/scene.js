@@ -430,7 +430,7 @@ function buildWorld(){
   const lv=G.lv;
   if(!renderer){
     renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<900?1.5:2));
   }
   renderer.setSize(innerWidth,innerHeight,false);
   scene=new THREE.Scene();

@@ -63,6 +63,15 @@
   </div>
   <div class="hud" id="hud-banner"><span class="bang">!</span><span id="banner-text">—</span><span class="sub" id="banner-sub"></span></div>
   <div class="hud" id="hud-ctrl"><b>WASD</b> 行走　<b>鼠标拖动</b> 转向　<b>E</b> 互动　<b>空格</b> 小游戏　<b>Esc</b> 暂停</div>
+  <div class="hud" id="hud-ctrl-touch"><b>左下摇杆</b> 行走　<b>右侧滑动</b> 转向　<b>互动键</b> 办事</div>
+  <!-- 移动端触控层 -->
+  <div id="touch-ui">
+    <div id="joy-base"><div id="joy-ring"></div><div id="joy-knob"></div><span class="joy-label">行走</span></div>
+    <div id="touch-right">
+      <button id="btn-touch-pause" class="tbtn small" aria-label="暂停">Ⅱ</button>
+      <button id="btn-touch-e" class="tbtn main" aria-label="互动">互动</button>
+    </div>
+  </div>
 </div>
 
 <!-- 史实讲解卡 -->
@@ -189,8 +198,8 @@
   <h3>怎么玩</h3>
   <div class="tag">三分钟上手</div>
   <ul class="story-points">
-    <li><b>行走</b>：WASD 或方向键；按住鼠标拖动转视角。</li>
-    <li><b>互动</b>：走到金圈处按 E（或点右侧任务条），与战友、线索碑、渡口对话。</li>
+    <li><b>行走</b>：电脑用 WASD 或方向键、按住鼠标拖动转视角；<b>手机用左下摇杆行走、在屏幕右侧滑动转视角</b>。</li>
+    <li><b>互动</b>：走到金圈处按 E（或点右侧任务条；手机点右下「互动」），与战友、线索碑、渡口对话。</li>
     <li><b>潜行突围</b>：遇到敌人封锁时没有枪——靠草垛石堆隐蔽，绕开敌人地上的黄色视野锥；变红就是被发现了（生命 -1，退回隐蔽点）。所有角色都要走这一段。</li>
     <li><b>岗位任务</b>：行军结束后每名角色会接到岗位专属任务——通讯员避巡逻送信、卫生员包扎伤员、司号员吹号鼓劲、炊事员采食材煮饭、侦察兵登高侦察、文书员记录见闻。</li>
     <li><b>解密</b>：部分关卡有三块线索碑，碑上标了「第几位」，按 1→2→3 顺序拨出口令。</li>

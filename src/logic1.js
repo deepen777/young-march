@@ -121,8 +121,10 @@ const ROOM_PLAYS=[
 /* ---------------- 通用 UI ---------------- */
 function showScreen(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); $(id).classList.add('active'); }
 let toastTimer=null,flashTimer=null;
-function toast(msg,ms=2500){ const t=$('toast'); t.textContent=msg; t.style.display='block'; clearTimeout(toastTimer); toastTimer=setTimeout(()=>{t.style.display='none';},ms); }
-function goalFlash(msg){ const g=$('hud-goal-flash'); g.textContent=msg; g.style.display='block'; clearTimeout(flashTimer); flashTimer=setTimeout(()=>{g.style.display='none';},3200); }
+const IS_TOUCH=(typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches)||('ontouchstart' in window);
+function uiText(s){ return IS_TOUCH?String(s).replace(/按 E\s*/g,'点「互动」').replace(/按空格\s*/g,'点「动手」'):s; }
+function toast(msg,ms=2500){ const t=$('toast'); t.textContent=uiText(msg); t.style.display='block'; clearTimeout(toastTimer); toastTimer=setTimeout(()=>{t.style.display='none';},ms); }
+function goalFlash(msg){ const g=$('hud-goal-flash'); g.textContent=uiText(msg); g.style.display='block'; clearTimeout(flashTimer); flashTimer=setTimeout(()=>{g.style.display='none';},3200); }
 let actx=null;
 function beep(freq=660,dur=.12,type='sine',vol=.12){
   try{ if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
@@ -331,7 +333,7 @@ function startLevel(idx){
   const lv=LEVELS[idx]; if(!lv) return;
   ['ov-result','ov-popup','ov-line','ov-choice','ov-pause','ov-codex','ov-puzzle','ov-help'].forEach(id=>$(id).classList.remove('active'));
   G={idx,lv,role:ROLES.find(r=>r.id===save.role)||ROLES[0],
-     keys:{},taskIdx:0,failCount:0,sink:0,timer:lv.timer||0,
+     keys:{},touchMove:{x:0,y:0},taskIdx:0,failCount:0,sink:0,timer:lv.timer||0,
      gotCodex:false,over:false,paused:false,failing:false,
      popupOpen:false,lineOpen:false,choiceOpen:false,puzzleOpen:false,storyOpen:false,
      choiceDone:false,popupShown:false,flagsDone:false,wasInPatch:false,
@@ -361,7 +363,7 @@ function buildRoom(){
   G.scene='room'; G.phase='gather';
   if(!renderer){
     renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<900?1.5:2));
   }
   renderer.setSize(innerWidth,innerHeight,false);
   scene=new THREE.Scene();
